@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Dani</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&display=swap');
+    body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;color:white;animation:bgAnimation 16s ease infinite;}
+    @keyframes bgAnimation{0%{background:linear-gradient(135deg,#6b1b4a,#2c0a1f,#9f2a6b)}25%{background:linear-gradient(135deg,#9f2a6b,#4a1b3d,#ff4d94)}50%{background:linear-gradient(135deg,#ff4d94,#6b1b4a,#c12e7a)}75%{background:linear-gradient(135deg,#c12e7a,#2c0a1f,#9f2a6b)}100%{background:linear-gradient(135deg,#6b1b4a,#2c0a1f,#9f2a6b)}}
+    .overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at center,rgba(255,105,180,0.25),transparent 60%);z-index:1}
+    .container{text-align:center;z-index:10}
+    .heart{font-size:7em;margin-bottom:15px;animation:heartbeat 2s infinite;filter:drop-shadow(0 0 35px #ff69b4)}
+    .dani{font-size:5.5em;margin:0 0 8px 0;opacity:0;animation:titleIn 2.8s forwards;letter-spacing:8px;font-family:system-ui,sans-serif;text-transform:lowercase}
+    .mensaje{font-size:3.85em;margin:0;opacity:0;animation:teamoIn 3s 0.9s forwards;letter-spacing:6px;font-family:system-ui,sans-serif;text-transform:lowercase}
+    .particles{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2}
+    @keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+    @keyframes titleIn{0%{opacity:0;transform:translateY(-140px)scale(0.5)}60%{opacity:0.9;transform:translateY(25px)scale(1.08)}100%{opacity:1;transform:translateY(0)scale(1)}}
+    @keyframes teamoIn{0%{opacity:0;transform:translateY(110px)scale(0.6)}70%{opacity:0.9;transform:translateY(-20px)scale(1.1)}100%{opacity:1;transform:translateY(0)scale(1)}}
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="particles" id="particles"></div>
+  <div class="container">
+    <div class="heart">💖</div>
+    <div class="dani">ᴅᴀɴɪ</div>
+    <div class="mensaje">ᴛᴇ Qᴜɪᴇʀᴏ ᴍɪᴄʜᴏᴏ</div>
+  </div>
+  <script>
+    function createHeart(){const heart=document.createElement('div');heart.style.position='absolute';heart.style.fontSize=Math.random()*38+25+'px';heart.textContent=['❤️','💞','💗','💘','🌸'][Math.floor(Math.random()*5)];heart.style.left=Math.random()*100+'vw';heart.style.top='-60px';heart.style.opacity=Math.random()*0.75+0.4;const duration=Math.random()*8+11;heart.style.transition=`all \( {duration}s linear`;document.getElementById('particles').appendChild(heart);setTimeout(()=>{heart.style.transform=`translateY( \){window.innerHeight+120}px) rotate(${Math.random()*600-300}deg)`;heart.style.opacity='0'},100);setTimeout(()=>heart.remove(),duration*1000+1500)}
+    setInterval(createHeart,230);for(let i=0;i<18;i++){setTimeout(createHeart,i*130)}
+  </script>
+</body>
+</html>
